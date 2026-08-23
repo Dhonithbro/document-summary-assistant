@@ -1,0 +1,17 @@
+import { GoogleGenAI } from "@google/genai";
+
+const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+
+async function test() {
+  try {
+    const response = await ai.models.generateContent({
+      model: "gemini-3.7-flash",
+      contents: "Hello",
+    });
+    console.log("Success! Response:", response.text);
+  } catch (error) {
+    console.error("Error generating content:", error);
+  }
+}
+
+test();

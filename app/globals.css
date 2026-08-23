@@ -1,0 +1,178 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #f5f5f7;
+  --background-rgb: 245 245 247;
+  --foreground: #1d1d1f;
+  --muted-foreground: #6e6e73;
+  --surface-rgb: 255 255 255;
+  --surface-strong-rgb: 255 255 255;
+  --border-rgb: 0 0 0;
+
+  --accent-indigo: #5e5ce6;
+  --accent-teal: #64d2ff;
+  --accent-violet: #bf5af2;
+  --accent-success: #32d74b;
+  --accent-warning: #ff9f0a;
+  --accent-danger: #ff453a;
+}
+
+.dark {
+  --background: #050506;
+  --background-rgb: 5 5 6;
+  --foreground: #f5f5f7;
+  --muted-foreground: #98989d;
+  --surface-rgb: 28 28 32;
+  --surface-strong-rgb: 40 40 45;
+  --border-rgb: 255 255 255;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent-indigo: var(--accent-indigo);
+  --color-accent-teal: var(--accent-teal);
+  --color-accent-violet: var(--accent-violet);
+  --color-accent-success: var(--accent-success);
+  --color-accent-warning: var(--accent-warning);
+  --color-accent-danger: var(--accent-danger);
+
+  --font-display: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  --radius-glass: 1.75rem;
+  --radius-glass-sm: 1.125rem;
+
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-float-slow: float 11s ease-in-out infinite;
+  --animate-glow-pulse: glow-pulse 4s ease-in-out infinite;
+  --animate-shimmer: shimmer 2.4s linear infinite;
+  --animate-fade-up: fade-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@layer base {
+  * {
+    border-color: rgb(var(--border-rgb) / 0.08);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background: rgb(94 92 230 / 0.28);
+    color: var(--foreground);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-indigo);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgb(var(--border-rgb) / 0.18);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgb(var(--border-rgb) / 0.3);
+  }
+}
+
+/* ---------------------------------------------------------------------- */
+/* Glass / "liquid glass" utilities                                        */
+/* ---------------------------------------------------------------------- */
+
+@utility glass {
+  background: rgb(var(--surface-rgb) / 0.55);
+  backdrop-filter: blur(24px) saturate(1.6);
+  -webkit-backdrop-filter: blur(24px) saturate(1.6);
+  border: 1px solid rgb(var(--border-rgb) / 0.08);
+  box-shadow:
+    0 1px 1px rgb(var(--border-rgb) / 0.04),
+    0 12px 40px -12px rgb(20 20 40 / 0.18);
+}
+
+@utility glass-strong {
+  background: rgb(var(--surface-strong-rgb) / 0.75);
+  backdrop-filter: blur(28px) saturate(1.7);
+  -webkit-backdrop-filter: blur(28px) saturate(1.7);
+  border: 1px solid rgb(var(--border-rgb) / 0.1);
+  box-shadow:
+    0 1px 1px rgb(var(--border-rgb) / 0.05),
+    0 16px 48px -16px rgb(20 20 40 / 0.22);
+}
+
+@utility glass-inset {
+  background: rgb(var(--border-rgb) / 0.035);
+  border: 1px solid rgb(var(--border-rgb) / 0.07);
+}
+
+@utility text-gradient {
+  background: linear-gradient(115deg, var(--accent-indigo), var(--accent-teal) 55%, var(--accent-violet));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes float {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(0, -14px, 0) rotate(1.5deg); }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@utility skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgb(var(--border-rgb) / 0.06) 25%,
+    rgb(var(--border-rgb) / 0.14) 37%,
+    rgb(var(--border-rgb) / 0.06) 63%
+  );
+  background-size: 400% 100%;
+  animation: shimmer 2.4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
